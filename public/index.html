@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(circle at center,#17204a,#03040d 75%);
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.app{width:100%;padding:20px}
+h1{
+font-size:38px;
+letter-spacing:10px;
+color:#a8caff;
+text-shadow:0 0 25px #348cff;
+}
+.sub{color:#7c9acb;letter-spacing:3px;font-size:11px}
+.orb{
+width:210px;height:210px;
+margin:55px auto;
+border-radius:50%;
+background:radial-gradient(circle,#fff 1%,#8bdcff 8%,#3985ff 25%,#5424d9 55%,transparent 72%);
+box-shadow:0 0 45px #347cff,0 0 100px #5124d9;
+animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+from{transform:scale(.9);filter:hue-rotate(0deg)}
+to{transform:scale(1.08);filter:hue-rotate(40deg)}
+}
+#status{color:#63caff;letter-spacing:3px;font-size:12px}
+button{
+background:#142b58;
+border:1px solid #55aaff;
+border-radius:30px;
+padding:15px 30px;
+color:white;font-size:16px;
+margin:10px;
+box-shadow:0 0 20px #267cff;
+}
+#answer{margin-top:25px;color:#c4d9ff;min-height:45px}
+.footer{font-size:11px;color:#63749a;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>ATLAS AI</h1>
+<div class="sub">ADVANCED INTELLIGENCE SYSTEM</div>
+<div class="orb"></div>
+<div id="status">SYSTEM ONLINE</div>
+<button onclick="listen()">🎙 GAPIRISH</button>
+<div id="answer">Salom Mustafo! Men ATLAS AI.</div>
+<div class="footer">CREATED BY MUSTAFO SAYFIDDINOV</div>
+</div>
+<script>
+function listen(){
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){
+document.getElementById('answer').textContent='Ovozli boshqaruv bu brauzerda ishlamayapti.';
+return;
+}
+const rec=new Speech();
+rec.lang='uz-UZ';
+rec.onstart=()=>{
+document.getElementById('status').textContent='LISTENING...';
+};
+rec.onresult=(e)=>{
+let q=e.results[0][0].transcript;
+document.getElementById('answer').textContent='Siz: '+q;
+};
+rec.onerror=()=>{
+document.getElementById('answer').textContent='Ovoz aniqlanmadi.';
+};
+rec.onend=()=>{
+document.getElementById('status').textContent='SYSTEM ONLINE';
+};
+rec.start();
+}
+</script>
+</body>
+</html>
